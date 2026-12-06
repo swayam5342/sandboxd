@@ -1,0 +1,27 @@
+# sandboxd
+
+> sandboxd is a Go daemon that compiles and runs untrusted code in any language you configure. Each submission is jailed by NsJail as user nobody (uid 65534), with no network, behind a JSON HTTP API on port 8089. Linux only; on macOS or Windows run it in Docker or WSL2.
+
+Start it with `docker compose up --build`, then `curl localhost:8089/healthz` returns `{"status":"ok"}`.
+
+Key facts:
+
+- Routes: GET /healthz, GET /readyz, GET /info, POST /run. Set API_KEY and POST /run needs it as a Bearer token.
+- Languages ship in config/lang.yaml: Python 3, Bash, JavaScript (Node), C, C++, Java, Verilog, Rust. Add your own by adding an entry and installing the toolchain in the image.
+- Compiled languages build in their own jail under build limits, then each test runs in a fresh jail with its stdin, and stdout is compared with the expected output.
+- Limits are per language and per phase: wall time, memory and process count. Compiler flags are allowlisted per phase; the denylist beats any wildcard.
+- Source is capped at 256 KiB (MAX_SOURCE_SIZE) and output at 4 MB per stream (MAX_OUTPUT_SIZE) by default. Arguments reach exec as a slice, never through a shell.
+- MAX_CONCURRENT (default 100) caps jobs in flight; the rest wait.
+
+## Docs
+
+- [API reference](https://github.com/swayam5342/sandboxd/blob/main/docs/api.md): request and response shapes for /run and the status routes
+- [Architecture](https://github.com/swayam5342/sandboxd/blob/main/docs/architecture.md): how a request moves through validation, build, run and cleanup
+- [Languages](https://github.com/swayam5342/sandboxd/blob/main/docs/languages.md): the lang.yaml schema and how to add a language
+- [Threat model](https://github.com/swayam5342/sandboxd/blob/main/docs/security.md): what the jail defends against and what it does not
+
+## Optional
+
+- [Repository](https://github.com/swayam5342/sandboxd)
+- [config/lang.yaml](https://github.com/swayam5342/sandboxd/blob/main/config/lang.yaml): the shipped language entries
+- [Docker Hub image](https://hub.docker.com/r/swayam5342/sandboxd)
