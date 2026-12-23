@@ -4,12 +4,12 @@ services:
   sandboxd:
     # Pulls the published core image (sandboxd + nsjail + bash) and installs the
     # other seven toolchains on top. See docker/full.Dockerfile.
-    image: sandboxd-full
+    image: ghcr.io/swayam5342/sandboxd:full
     build:
       context: .
       dockerfile: docker/full.Dockerfile
       args:
-        CORE_IMAGE: swayam5342/sandboxd:core
+        CORE_IMAGE: ghcr.io/swayam5342/sandboxd:core
     container_name: sandboxd-service
     restart: unless-stopped
     ports:

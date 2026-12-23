@@ -4,12 +4,12 @@
 #   docker compose up --build          (uses this file, see docker-compose.yml)
 #   docker build -f docker/full.Dockerfile -t sandboxd-full .
 #
-# The core image (swayam5342/sandboxd:core) already has sandboxd, nsjail and bash.
+# The core image (ghcr.io/swayam5342/sandboxd:core) already has sandboxd, nsjail and bash.
 # This file only adds toolchains and swaps in the full registry from config/lang.yaml.
 # To make your own: keep the FROM line, install the toolchains you want, and COPY a
 # lang.yaml that lists only those languages.
 # ==============================================================================
-ARG CORE_IMAGE=swayam5342/sandboxd:core
+ARG CORE_IMAGE=ghcr.io/swayam5342/sandboxd:core
 FROM ${CORE_IMAGE}
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

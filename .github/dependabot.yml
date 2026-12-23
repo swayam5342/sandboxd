@@ -41,7 +41,7 @@ updates:
     commit-message:
       prefix: "[skip ci] deps(docker)"
 
-  # Base image in the full-languages example (swayam5342/sandboxd:core)
+  # Base image in the full-languages example (ghcr.io/swayam5342/sandboxd:core)
   - package-ecosystem: docker
     directory: /docker
     schedule:

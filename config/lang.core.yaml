@@ -1,4 +1,4 @@
-# Language registry baked into the published core image (swayam5342/sandboxd:core).
+# Language registry baked into the published core image (ghcr.io/swayam5342/sandboxd:core).
 #
 # The core image ships sandboxd, nsjail and bash only. sandboxd needs at least one
 # language to start, and bash is already part of the base OS, so it is the one entry.
