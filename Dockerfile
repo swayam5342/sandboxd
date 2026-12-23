@@ -20,8 +20,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Clone and compile NsJail (using --recursive for kafel submodule)
-RUN git clone --recursive https://github.com/google/nsjail.git /nsjail && \
+# Clone and compile a fixed NsJail release (using --recursive for kafel submodule)
+ARG NSJAIL_VERSION=3.6
+RUN git clone --recursive --depth 1 --shallow-submodules --branch ${NSJAIL_VERSION} https://github.com/google/nsjail.git /nsjail && \
     cd /nsjail && \
     make && \
     cp nsjail /usr/local/bin/nsjail

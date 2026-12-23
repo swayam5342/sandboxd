@@ -86,8 +86,11 @@ doesn't carry a JDK and a Rust compiler.
 
 | Image | What's inside | Size |
 | :--- | :--- | :--- |
-| [`swayam5342/sandboxd:core`](https://hub.docker.com/r/swayam5342/sandboxd) | sandboxd, NsJail, bash | ~145 MB |
-| `swayam5342/sandboxd:core-<commit>` | the same, pinned to one commit. Use this in production. | ~145 MB |
+| `ghcr.io/swayam5342/sandboxd:core` | sandboxd, NsJail, bash | ~145 MB |
+| `ghcr.io/swayam5342/sandboxd:full` | core plus all eight languages | ~1.6 GB |
+| `ghcr.io/swayam5342/sandboxd:core-0.1.0`, `full-0.1.0` | the same, pinned to one release. Use these in production. | |
+
+The images are built for `linux/amd64`. Core is also on [Docker Hub](https://hub.docker.com/r/swayam5342/sandboxd).
 
 > [!IMPORTANT]
 > Toolchains must live **inside** the image. Every jail bind-mounts the container's own `/usr`, `/lib` and
@@ -104,7 +107,7 @@ docker run -d --name sandboxd -p 8089:8089 \
   --cap-add DAC_OVERRIDE --cap-add CHOWN --cap-add KILL \
   --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
   -e API_KEY=change-me \
-  swayam5342/sandboxd:core
+  ghcr.io/swayam5342/sandboxd:core
 
 curl http://localhost:8089/healthz
 # {"status":"ok"}
@@ -113,7 +116,7 @@ curl http://localhost:8089/healthz
 **Add your languages** by building on core. Install the toolchains, then replace the registry with your own [`lang.yaml`](docs/languages.md):
 
 ```dockerfile
-FROM swayam5342/sandboxd:core
+FROM ghcr.io/swayam5342/sandboxd:core
 RUN apt-get update && apt-get install -y --no-install-recommends python3 \
     && rm -rf /var/lib/apt/lists/*
 COPY lang.yaml /app/config/lang.yaml   # bash + py3, for example
